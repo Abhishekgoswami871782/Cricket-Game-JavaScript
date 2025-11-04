@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+body {
+  background: radial-gradient(circle at 30% 30%, #11142b, #05050c);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-container {
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 215, 0, 0.3);
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.1);
+  width: 90%;
+  max-width: 600px;
+  backdrop-filter: blur(10px);
+}
+
+.title {
+  font-size: 2.3rem;
+  color: #ffd700;
+  text-shadow: 0 0 15px #ffd700;
+  margin-bottom: 30px;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.choice-btn {
+  background: linear-gradient(145deg, #1c1c2e, #121223);
+  border: 2px solid transparent;
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 15px;
+  width: 150px;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.choice-btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+  transform: rotate(45deg);
+  transition: 0.5s;
+}
+
+.choice-btn:hover::before {
+  left: 50%;
+}
+
+.choice-btn:hover {
+  transform: scale(1.08);
+  border-color: #ffd700;
+  box-shadow: 0 0 20px #ffd700;
+}
+
+.choice-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid #ffd700;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.choice-btn span {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #ffd700;
+}
+
+.reset-btn {
+  margin-top: 25px;
+  padding: 10px 25px;
+  background: linear-gradient(90deg, #ff004c, #c6003c);
+  border: none;
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.reset-btn:hover {
+  background: linear-gradient(90deg, #ff4d6d, #ff1e56);
+  box-shadow: 0 0 15px #ff004c;
+  transform: scale(1.05);
+}
+
+.scoreboard {
+  margin-top: 35px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 15px;
+  padding: 15px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 10px rgba(255, 215, 0, 0.1);
+}
+
+.scoreboard h3 {
+  margin: 8px 0;
+  font-weight: 500;
+}
+
+#result {
+  color: #00ff9d;
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px #00ff9d;
+  font-weight: 700;
+}
+
+#score {
+  margin-top: 8px;
+  color: #ffd700;
+  font-weight: 600;
+}

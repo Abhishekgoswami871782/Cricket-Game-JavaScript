@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cricket Game</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="game-container">
+    <h1 class="title">🏏 Bat Ball Stump Game 🏆</h1>
+
+    <div class="choices">
+      <button class="choice-btn" onclick="
+        let computerChoice = generateComputerChoice();
+        let resultMsg = getResult('Bat', computerChoice);
+        showResult('Bat', computerChoice, resultMsg);
+      ">
+        <img src='./image/bat.jfif' alt='Bat' class='choice-image'>
+        <span>Bat</span>
+      </button>
+
+      <button class="choice-btn" onclick="
+         computerChoice = generateComputerChoice();
+         resultMsg = getResult('Ball', computerChoice);
+        showResult('Ball', computerChoice, resultMsg);
+      ">
+        <img src='./image/boll.jpg' alt='Ball' class='choice-image'>
+        <span>Ball</span>
+      </button>
+
+      <button class="choice-btn" onclick="
+         computerChoice = generateComputerChoice();
+         resultMsg = getResult('Stump', computerChoice);
+        showResult('Stump', computerChoice, resultMsg);
+      ">
+        <img src='./image/stump.jfif' alt='Stump' class='choice-image'>
+        <span>Stump</span>
+      </button>
+    </div>
+
+    <button class="reset-btn" onclick="resetScore()">🔁 Reset Score</button>
+
+    <div class="result-section">
+      <h3 id="user-move"></h3>
+      <h3 id="computer-move"></h3>
+      <h3 id="result"></h3>
+      <h3 id="score"></h3>
+    </div>
+  </div>
+
+  <script>
+    let scoreStr = localStorage.getItem('Score');
+    let score;
+
+    resetScore(scoreStr);
+
+    function resetScore(scoreStr) {
+      score = scoreStr ? JSON.parse(scoreStr) : { win: 0, lost: 0, tie: 0 };
+
+      score.displayScore = function () {
+        return `Score: Won: ${score.win}, Lost: ${score.lost}, Tie: ${score.tie}`;
+      };
+
+      localStorage.setItem('Score', JSON.stringify(score));
+      showResult();
+    }
+
+    function generateComputerChoice() {
+      const randomNumber = Math.random() * 3;
+      if (randomNumber <= 1) return 'Bat';
+      else if (randomNumber <= 2) return 'Ball';
+      else return 'Stump';
+    }
+
+    function getResult(userMove, computerMove) {
+      if (userMove === computerMove) {
+        score.tie++;
+        return `It's a tie!`;
+      }
+
+      if (
+        (userMove === 'Bat' && computerMove === 'Ball') ||
+        (userMove === 'Ball' && computerMove === 'Stump') ||
+        (userMove === 'Stump' && computerMove === 'Bat')
+      ) {
+        score.win++;
+        return 'You won! 🎉';
+      } else {
+        score.lost++;
+        return 'Computer won 😢';
+      }
+    }
+
+    function showResult(userMove, computerMove, result) {
+      localStorage.setItem('Score', JSON.stringify(score));
+
+      document.querySelector('#user-move').innerText = userMove
+        ? `You chose: ${userMove}`
+        : '';
+      document.querySelector('#computer-move').innerText = computerMove
+        ? `Computer chose: ${computerMove}`
+        : '';
+      document.querySelector('#result').innerText = result || '';
+      document.querySelector('#score').innerText = score.displayScore();
+    }
+  </script>
+</body>
+</html>
